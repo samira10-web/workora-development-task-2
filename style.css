@@ -134,7 +134,9 @@ main > section {
   margin: 0;
   padding: 0;
 }
-
+.menu-button[aria-expanded="true"] + .site-nav {
+  display: block;
+}
 .site-nav a {
   display: block;
   padding: 0.5rem 0;
