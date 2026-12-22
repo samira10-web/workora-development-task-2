@@ -57,12 +57,12 @@ const button = $('.menu-button');
       setMenu(false);
     }
   });
-
+}
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
       setMenu(false);
       button.focus();
-    }
+    });
   
 // A TODO that is not written yet: say so at the bottom of the page. The note keeps the earliest TODO.
 let shownTodo = Infinity;
