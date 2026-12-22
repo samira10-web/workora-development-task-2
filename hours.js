@@ -34,11 +34,20 @@ export function formatTime(time) {
 //     (date.getHours() * 60 + date.getMinutes()) with the opening and closing minutes. Opening time is open;
 //     closing time is closed.
 export function toMinutes(time) {
-  throw new Error('TODO 6: toMinutes() is not written yet');
+  if (typeof time !== 'string' || !/^([01]\d|2[0-3]):([0-5]\d)$/.test(time)) {
+    throw new Error(`Invalid time format: ${time}`);
+  }
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
 }
 
 export function isOpen(hours, date) {
-  throw new Error('TODO 6: isOpen() is not written yet');
+  const entry = hours[date.getDay()];
+  if (!entry) return false;
+  const nowMinutes = date.getHours() * 60 + date.getMinutes();
+  const openMinutes = toMinutes(entry.open);
+  const closeMinutes = toMinutes(entry.close);
+  return nowMinutes >= openMinutes && nowMinutes < closeMinutes;
 }
 
 // TODO 7: the words of the sign, for the moment date. Use formatTime for every time. In this order:
@@ -51,6 +60,48 @@ export function isOpen(hours, date) {
 // To find the next opening, look at today, then each day after it, up to a week ahead (offset 0 to 7):
 // the day number is (date.getDay() + offset) % 7.
 // Do not change date itself (no date.setDate): work with numbers.
+const SOON_MINUTES = 30;
+const DAY_LABELS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function formatTime(time) {
+  const [h, m] = time.split(':').map(Number);
+  const period = h >= 12 ? 'pm' : 'am';
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, '0')} ${period}`;
+}
+
 export function statusText(hours, date) {
-  throw new Error('TODO 7: statusText() is not written yet');
+  const day = date.getDay();
+  const nowMinutes = date.getHours() * 60 + date.getMinutes();
+  const today = hours[day];
+
+  if (today) {
+    const openMin = toMinutes(today.open);
+    const closeMin = toMinutes(today.close);
+
+    if (nowMinutes >= openMin && nowMinutes < closeMin) {
+      const left = closeMin - nowMinutes;
+      if (left <= SOON_MINUTES) {
+        return `Closing soon, at ${formatTime(today.close)}`;
+      }
+      return `Open now, until ${formatTime(today.close)}`;
+    }
+
+    if (nowMinutes < openMin) {
+      return `Closed now, opens at ${formatTime(today.open)}`;
+    }
+  }
+
+  for (let offset = 1; offset <= 7; offset++) {
+    const idx = (day + offset) % 7;
+    const entry = hours[idx];
+    if (entry) {
+      if (offset === 1) {
+        return `Closed now, opens tomorrow at ${formatTime(entry.open)}`;
+      }
+      return `Closed now, opens ${DAY_LABELS[idx]} at ${formatTime(entry.open)}`;
+    }
+  }
+
+  return 'Closed for now';
 }
