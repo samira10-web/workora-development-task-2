@@ -42,8 +42,7 @@ const button = $('.menu-button');
   function setMenu(open) {
     button.setAttribute('aria-expanded', String(open));
     list.classList.toggle('is-open', open);
-}
-      const firstLink = $('#site-nav a');
+  const firstLink = $('#site-nav a');
       if (firstLink) firstLink.focus();
     }
   }
