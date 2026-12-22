@@ -25,7 +25,7 @@ function showSign() {
     tag.textContent = ' (today)';
     today.querySelector('th').append(tag);
   }
-}
+
 
 // TODO 8: the Menu button. Below 48rem (768 pixels) the links are hidden behind it, and style.css shows them
 // when the button has aria-expanded="true". Write setMenu(open), then use it in three places:
@@ -64,8 +64,6 @@ const button = $('.menu-button');
       button.focus();
     }
   });
-}  
-
 // A TODO that is not written yet: say so at the bottom of the page. The note keeps the earliest TODO.
 let shownTodo = Infinity;
 function showProblem(err) {
