@@ -35,12 +35,36 @@ function showSign() {
 //   2. a click on a link in the list: setMenu(false), so the menu closes as the page moves;
 //   3. the Escape key while the menu is open: setMenu(false), and focus back on the button.
 function setupMenu() {
-  const button = $('.menu-button');
+const button = $('.menu-button');
   const list = $('#site-nav');
+  if (!button || !list) return;
+
+  function setMenu(open) {
+    button.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const firstLink = $('#site-nav a');
+      if (firstLink) firstLink.focus();
+    }
+  }
+
   button.addEventListener('click', () => {
-    showProblem(new Error('TODO 8: the Menu button in main.js is not written yet'));
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+    setMenu(!isOpen);
   });
-}
+
+  list.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      setMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      button.focus();
+    }
+  });
+}  
 
 // A TODO that is not written yet: say so at the bottom of the page. The note keeps the earliest TODO.
 let shownTodo = Infinity;
