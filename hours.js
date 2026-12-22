@@ -60,16 +60,6 @@ export function isOpen(hours, date) {
 // To find the next opening, look at today, then each day after it, up to a week ahead (offset 0 to 7):
 // the day number is (date.getDay() + offset) % 7.
 // Do not change date itself (no date.setDate): work with numbers.
-const SOON_MINUTES = 30;
-const DAY_LABELS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-function formatTime(time) {
-  const [h, m] = time.split(':').map(Number);
-  const period = h >= 12 ? 'pm' : 'am';
-  const hour12 = h % 12 === 0 ? 12 : h % 12;
-  return `${hour12}:${String(m).padStart(2, '0')} ${period}`;
-}
-
 export function statusText(hours, date) {
   const day = date.getDay();
   const nowMinutes = date.getHours() * 60 + date.getMinutes();
@@ -81,7 +71,7 @@ export function statusText(hours, date) {
 
     if (nowMinutes >= openMin && nowMinutes < closeMin) {
       const left = closeMin - nowMinutes;
-      if (left <= SOON_MINUTES) {
+      if (left <= SOON) {
         return `Closing soon, at ${formatTime(today.close)}`;
       }
       return `Open now, until ${formatTime(today.close)}`;
@@ -99,7 +89,7 @@ export function statusText(hours, date) {
       if (offset === 1) {
         return `Closed now, opens tomorrow at ${formatTime(entry.open)}`;
       }
-      return `Closed now, opens ${DAY_LABELS[idx]} at ${formatTime(entry.open)}`;
+      return `Closed now, opens ${DAY_NAMES[idx]} at ${formatTime(entry.open)}`;
     }
   }
 
