@@ -348,3 +348,6 @@ main > section {
       motion. Undo each movement with the same selector, written later, so it wins:
         .button { transition: none; }  .button:hover { transform: none; }  html { scroll-behavior: auto; }
       (* { transition: none; } is not enough: .button is more specific than *, so its transition wins.) */
+.site-nav.is-open {
+  display: block;
+}
