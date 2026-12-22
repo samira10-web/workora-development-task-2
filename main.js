@@ -63,7 +63,7 @@ const button = $('.menu-button');
       setMenu(false);
       button.focus();
     }
-  });
+  
 // A TODO that is not written yet: say so at the bottom of the page. The note keeps the earliest TODO.
 let shownTodo = Infinity;
 function showProblem(err) {
